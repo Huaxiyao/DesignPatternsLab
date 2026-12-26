@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile all experiments
+        run: |
+          mkdir -p out
+          javac -encoding UTF-8 -d out src/exp1/*.java src/exp2/*.java src/exp3/*.java
+      - name: Run demos
+        run: |
+          java -cp out exp1.AbstractFactoryDemo
+          java -cp out exp2.AdapterDemo
+          java -cp out exp3.StrategyDemo
